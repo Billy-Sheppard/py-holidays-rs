@@ -4,13 +4,13 @@ mod types;
 
 pub use types::*;
 
-pub mod wasm32;
-#[cfg(target_arch = "wasm32")]
-use wasm32::*;
+pub mod wasm;
+#[cfg(target_family = "wasm")]
+use wasm::*;
 
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(target_family = "wasm"))]
 mod x86_64;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(target_family = "wasm"))]
 #[allow(unused_imports)]
 use x86_64::*;
 

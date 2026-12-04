@@ -1,4 +1,4 @@
-#[cfg(target_arch = "wasm32")]
+#[cfg(target_family = "wasm")]
 use {reqwasm::http::Request, std::sync::Arc};
 
 pub fn get(url: impl AsRef<str>) -> Result<Vec<u8>, String> {
@@ -15,7 +15,7 @@ pub fn get(url: impl AsRef<str>) -> Result<Vec<u8>, String> {
 }
 
 pub async fn initialise_all_holidays() -> Result<(), String> {
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(target_family = "wasm")]
     {
         let resp = Request::get("https://raw.githubusercontent.com/Billy-Sheppard/py-holidays-rs/refs/heads/main/all_holidays.json.gz")
         .send()
@@ -38,7 +38,7 @@ pub async fn initialise_all_holidays() -> Result<(), String> {
 pub async fn initialise_holidays_by_country(
     _country: crate::types::CountryCode,
 ) -> Result<(), String> {
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(target_family = "wasm")]
     {
         let resp = Request::get(
             &format!(

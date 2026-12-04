@@ -2,7 +2,7 @@ name: Run `gen_holidays.py`
 
 on:
   schedule:
-    - cron: '0 19 * * *'  # 6 AM Australia/Melbourne time (UTC+10/11)
+    - cron: '0 19 * * 0' # Weekly Monday, 5 AM AEDT / 6 AM AEST
   push:
     branches: [ main ]
   # pull_request:

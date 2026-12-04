@@ -1,6 +1,6 @@
 [package]
 name = "py-holidays-rs"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 authors = ["Billy Sheppard"]
 license = "Apache-2.0"
@@ -11,24 +11,24 @@ repository = "https://github.com/Billy-Sheppard/py-holidays-rs"
 homepage = "https://github.com/Billy-Sheppard/py-holidays-rs"
 
 [dependencies]
-serde_json = { features = ["std"], version = "1.0.143", default-features = false, optional = false }
-serde = { features = ["derive", "std"], version = "1.0.219", default-features = false, optional = false }
-chrono = { features = ["serde", "std"], version = "0.4.41", default-features = false, optional = false }  
-flate2 = { features = ["rust_backend"], version = "1.1.1" , default-features = false, optional = false }
-rust-embed = { version = "8.7.2", default-features = false, optional = true }
+serde_json = { features = ["std"], version = "1.0.154", default-features = false, optional = false }
+serde = { features = ["derive", "std"], version = "1.0.229", default-features = false, optional = false }
+chrono = { features = ["serde", "std"], version = "0.4.45", default-features = false, optional = false }  
+flate2 = { features = ["rust_backend"], version = "1.1.11" , default-features = false, optional = false }
+rust-embed = { version = "8.14.0", default-features = false, optional = true }
 
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies] 
-hyper = { version = "1.7.0", features = ["client", "http1", "http2"], optional = true }
-hyper-util = { version = "0.1.16", features = ["client", "client-legacy", "http1", "http2", "tokio"], optional = true }
+[target.'cfg(not(target_family = "wasm"))'.dependencies] 
+hyper = { version = "1.13.0", features = ["client", "http1", "http2"], optional = true }
+hyper-util = { version = "0.1.21", features = ["client", "client-legacy", "http1", "http2", "tokio"], optional = true }
 hyper-tls = { version = "0.6.0", optional = true }
-http-body-util = { version = "0.1.3", optional = true }
-tokio = { version = "1.47.1", features = ["full"], optional = true }
+http-body-util = { version = "0.1.5", optional = true }
+tokio = { version = "1.54.1", features = ["full"], optional = true }
 
-[target.'cfg(target_arch = "wasm32")'.dependencies]
-once_cell = { features = ["std"], version = "1.21.3", default-features = false, optional = false }
+[target.'cfg(target_family = "wasm")'.dependencies]
+once_cell = { features = ["std"], version = "1.21.4", default-features = false, optional = false }
 reqwasm = { version = "0.5.0", default-features = false, optional = false }
-wasm-bindgen = { version = "0.2.100", default-features = false, optional = false }
-wasm-bindgen-futures = { version = "0.4.30", default-features = false, optional = false }
+wasm-bindgen = { version = "0.2.130", default-features = false, optional = false }
+wasm-bindgen-futures = { version = "0.4.80", default-features = false, optional = false }
  
 [features]
 default = [ "hyper", "hyper-util", "hyper-tls", "http-body-util", "tokio" ]
